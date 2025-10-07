@@ -4,6 +4,7 @@ import Products from "../Pages/Products";
 import Mainlayout from "../Layouts/Mainlayout";
 import ErrorPage from "../Pages/ErrorPage";
 import Wishlist from "../Pages/Wishlist";
+import ProductDeatails from "../Pages/ProductDeatails";
 
 const router = createBrowserRouter([
   {
@@ -14,8 +15,7 @@ const router = createBrowserRouter([
       {
         path: "/",
         hydrateFallbackElement:<h3>Loading...</h3>,
-        Component: Home,
-        loader: () => fetch("./furnitureData.json")
+        Component: Home
       },
       {
         path: "/products",
@@ -24,6 +24,10 @@ const router = createBrowserRouter([
       {
         path:"/wishlist",
         element: <Wishlist/>
+      },
+      {
+        path: "/product/:id",
+        Component: ProductDeatails
       }
     ],
   },

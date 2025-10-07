@@ -1,8 +1,9 @@
 import React from "react";
+import { Link } from "react-router";
 
 const ProductCard = ({info}) => {
     
-    const {name, category, description, image, price, stock} = info;
+    const {name, category, description, image, price, stock , id} = info;
 
   return (
     <div className="card bg-base-100 shadow-sm border-2 border-gray-300 hover:scale-103">
@@ -19,7 +20,7 @@ const ProductCard = ({info}) => {
         <p>Price: {price}/- Tk</p>
         <p>Stock: {stock ? "Available" : "Not Available"}</p>
         <div className="card-actions justify-end">
-          <button className="btn btn-primary">Buy Now</button>
+          <Link to={`/product/${id}`} className="btn btn-primary">View Details</Link>
         </div>
       </div>
     </div>
